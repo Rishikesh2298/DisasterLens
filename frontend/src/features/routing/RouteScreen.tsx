@@ -201,16 +201,16 @@ export const RouteScreen: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner and Quick Recalculate */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900/60 border border-slate-800 p-4 rounded-xl">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-300 bg-slate-50 p-4">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center border border-sky-500/30">
             <Navigation className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="font-bold text-sm text-white">
+            <h2 className="font-bold text-sm text-slate-900">
               Emergency Dispatch & Corridor Route Evaluation
             </h2>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-slate-600">
               Condition-aware routing engine avoiding confirmed blockages with
               table-driven cost penalties.
             </p>
@@ -220,7 +220,7 @@ export const RouteScreen: React.FC = () => {
         <button
           onClick={() => handleCalculateRoute()}
           disabled={recommendMutation.isPending || isCityLoading}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 transition font-medium border border-slate-700"
+          className="flex items-center gap-2 rounded-lg border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-200"
         >
           <RefreshCw
             className={`w-3.5 h-3.5 ${recommendMutation.isPending ? "animate-spin" : ""}`}
@@ -233,8 +233,8 @@ export const RouteScreen: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Interactive SceneCanvas Map */}
         <div className="lg:col-span-7 flex flex-col gap-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-3 shadow-xl">
-            <div className="flex items-center justify-between mb-2 px-1 text-xs text-slate-400">
+          <div className="rounded-xl border border-slate-300 bg-slate-50 p-3 shadow-sm">
+            <div className="flex items-center justify-between mb-2 px-1 text-xs text-slate-600">
               <span>
                 Interactive Road Canvas — Click node to set origin / destination
               </span>

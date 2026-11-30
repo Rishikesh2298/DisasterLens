@@ -3,8 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101817" />
-    <title>DisasterLens — Benchmark &amp; Route Understanding</title>
+    <meta name="theme-color" content="#101211" />
+    <meta name="description" content="DisasterLens — disaster routing research, scene evaluation and situational awareness." />
+    <title>DisasterLens — Global Response</title>
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("disasterlens-theme") === "light" ? "light" : "dark";
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

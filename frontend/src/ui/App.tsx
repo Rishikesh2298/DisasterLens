@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import {
   getFailures,
   getRun,
@@ -16,6 +16,9 @@ import { FailureBrowser } from "../features/failures/FailureBrowser";
 import { ScenarioPlayerPage } from "../features/scenarios/ScenarioPlayerPage";
 import { SceneViewerPage } from "../features/scene/SceneViewerPage";
 import type { Failure } from "../types";
+import { useScrollReveal } from "../useScrollReveal";
+import { SiteHeader } from "../components/SiteHeader";
+import { ParticleBackground } from "../components/ParticleBackground";
 
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : String(error);
@@ -38,6 +41,8 @@ export default function App() {
   const [category, setCategory] = useState("all");
   const [difficulty, setDifficulty] = useState("all");
   const [mock, setMock] = useState(mocksEnabled);
+  const contentRef = useRef<HTMLElement | null>(null);
+  useScrollReveal(contentRef);
 
   const runIndex = useQuery({
     queryKey: ["runs", mocksEnabled],
@@ -135,55 +140,12 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
-        <div className="brand">
-          <span className="brand-mark">D</span>
-          <span>
-            DisasterLens<small>RESEARCH BENCHMARK</small>
-          </span>
-        </div>
-        <div className="side-label">WORKSPACE</div>
-        <Link
-          className={`nav-item ${page === "overview" ? "active" : ""}`}
-          to="/benchmark"
-        >
-          <span>◫</span> Benchmark
-        </Link>
-        <Link
-          className={`nav-item ${page === "compare" ? "active" : ""}`}
-          to="/compare"
-        >
-          <span>▤</span> Model comparison
-        </Link>
-        <Link
-          className={`nav-item ${page === "failures" ? "active" : ""}`}
-          to="/failures"
-        >
-          <span>⌁</span> Failure browser <b>{failures.length}</b>
-        </Link>
-        <Link
-          className={`nav-item ${page === "scene" ? "active" : ""}`}
-          to="/scene"
-        >
-          <span>◉</span> Scene viewer
-        </Link>
-        <Link
-          className={`nav-item ${page === "scenario" ? "active" : ""}`}
-          to="/scenario"
-        >
-          <span>▶</span> Scenario player
-        </Link>
-        <div className="side-label secondary">COMING NEXT</div>
-        <div className="nav-muted">⌖ &nbsp; Route finder</div>
-        <div className="sidebar-foot">
-          <span className="pulse" /> Local workspace
-          <small>v0.1.0 · Contracts frozen</small>
-        </div>
-      </aside>
+      <ParticleBackground />
+      <SiteHeader variant="analytics" activePage={page} />
 
-      <main className="main">
+      <main className="main" ref={contentRef}>
         <header className="topbar">
-          <div className="breadcrumbs">
+          <div className="breadcrumbs" key={page}>
             Workspace <span>/</span>{" "}
             {page === "overview"
               ? "Benchmark"

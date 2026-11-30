@@ -41,7 +41,7 @@ export const RouteComparison: React.FC<RouteComparisonProps> = ({
       key: "baseline",
       title: "Baseline Route",
       badge: "Shortest Distance",
-      badgeClass: "bg-slate-800 text-slate-300 border-slate-700",
+      badgeClass: "bg-slate-800 text-slate-700 border-slate-700",
       route: baseline_route,
     },
     ...alternatives.map((alt, idx) => ({
@@ -54,15 +54,15 @@ export const RouteComparison: React.FC<RouteComparisonProps> = ({
   ];
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-xl space-y-4">
+    <div className="bg-slate-50 border border-slate-800 rounded-xl p-5 shadow-xl space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
         <div className="flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-sky-400" />
-          <h3 className="font-bold text-sm text-white">
+          <h3 className="font-bold text-sm text-slate-900">
             Route Alternatives & Comparison
           </h3>
         </div>
-        <span className="text-xs text-slate-400">
+        <span className="text-xs text-slate-600">
           Click any card to inspect path on map canvas
         </span>
       </div>
@@ -79,7 +79,7 @@ export const RouteComparison: React.FC<RouteComparisonProps> = ({
               onClick={() => onSelectRoute(key, route)}
               className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
                 isSelected
-                  ? "bg-gradient-to-b from-sky-950/60 to-slate-900 border-sky-400 ring-2 ring-sky-500/40 shadow-xl"
+                  ? "bg-gradient-to-b from-sky-950/60 to-slate-800 border-sky-400 ring-2 ring-sky-500/40 shadow-xl"
                   : "bg-slate-950/60 border-slate-800 hover:border-slate-700 hover:bg-slate-800/40"
               }`}
             >
@@ -97,7 +97,7 @@ export const RouteComparison: React.FC<RouteComparisonProps> = ({
                       Active Preview
                     </span>
                   ) : (
-                    <span className="text-[10px] text-slate-500 hover:text-slate-400 flex items-center gap-1">
+                    <span className="text-[10px] text-slate-500 hover:text-slate-600 flex items-center gap-1">
                       <Navigation className="w-3 h-3" />
                       Click to view
                     </span>
@@ -105,20 +105,22 @@ export const RouteComparison: React.FC<RouteComparisonProps> = ({
                 </div>
 
                 {/* Title */}
-                <h4 className="font-bold text-sm text-white mb-3">{title}</h4>
+                <h4 className="mb-3 font-bold text-sm text-slate-900">
+                  {title}
+                </h4>
 
                 {/* Key Metrics */}
                 {route ? (
-                  <div className="space-y-2 text-xs text-slate-300">
+                  <div className="space-y-2 text-xs text-slate-700">
                     <div className="flex items-center justify-between py-1 border-b border-slate-800/60">
-                      <span className="text-slate-400">Distance:</span>
-                      <span className="font-mono font-bold text-white text-sm">
+                      <span className="text-slate-600">Distance:</span>
+                      <span className="font-mono text-sm font-bold text-slate-900">
                         {route.total_length_m} m
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between py-1 border-b border-slate-800/60">
-                      <span className="text-slate-400">
+                      <span className="text-slate-600">
                         Weighted Routing Cost:
                       </span>
                       <span className="font-mono font-bold text-emerald-400">
@@ -127,16 +129,16 @@ export const RouteComparison: React.FC<RouteComparisonProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between py-1 border-b border-slate-800/60">
-                      <span className="text-slate-400">
+                      <span className="text-slate-600">
                         Segments Traversed:
                       </span>
-                      <span className="font-mono text-slate-200">
+                      <span className="font-mono text-slate-700">
                         {route.segment_path.length} segments
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between py-1 border-b border-slate-800/60">
-                      <span className="text-slate-400">
+                      <span className="text-slate-600">
                         Unverified Segments:
                       </span>
                       <span
@@ -152,7 +154,7 @@ export const RouteComparison: React.FC<RouteComparisonProps> = ({
 
                     {/* Condition Status Badge */}
                     <div className="pt-2 flex items-center justify-between text-[11px]">
-                      <span className="text-slate-400">Condition Check:</span>
+                      <span className="text-slate-600">Condition Check:</span>
                       {route.has_fresh_blocked ? (
                         <span className="flex items-center gap-1 text-red-400 font-bold">
                           <ShieldAlert className="w-3.5 h-3.5" />

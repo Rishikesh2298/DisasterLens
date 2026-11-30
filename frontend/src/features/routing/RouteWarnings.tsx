@@ -38,7 +38,7 @@ export const RouteWarnings: React.FC<RouteWarningsProps> = ({
                     ? "bg-red-500/15 border-red-500/40 text-red-200"
                     : isWarning
                       ? "bg-amber-500/15 border-amber-500/40 text-amber-200"
-                      : "bg-sky-500/15 border-sky-500/40 text-sky-200"
+                      : "bg-sky-500/15 border-sky-500/40 text-sky-400"
                 }`}
               >
                 {isCritical ? (

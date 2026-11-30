@@ -6,6 +6,7 @@ import RouteApp from "./App";
 import BenchmarkApp from "./ui/App";
 import "./index.css";
 import "./ui/styles.css";
+import "./ui/theme-overrides.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {

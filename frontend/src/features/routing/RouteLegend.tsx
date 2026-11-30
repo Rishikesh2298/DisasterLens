@@ -47,8 +47,8 @@ export const RouteLegend: React.FC = () => {
   ];
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl space-y-3">
-      <h3 className="font-bold text-xs text-white uppercase tracking-wider">
+    <div className="bg-slate-50 border border-slate-800 rounded-xl p-4 shadow-xl space-y-3">
+      <h3 className="font-bold text-xs uppercase tracking-wider text-slate-900">
         Road Condition Status & Freshness Legend
       </h3>
 
@@ -63,10 +63,10 @@ export const RouteLegend: React.FC = () => {
               style={{ backgroundColor: color }}
             />
             <div className="space-y-0.5">
-              <div className="font-semibold text-xs text-slate-200">
+              <div className="font-semibold text-xs text-slate-700">
                 {label}
               </div>
-              <div className="text-[10px] text-slate-400 leading-tight">
+              <div className="text-[10px] text-slate-600 leading-tight">
                 {desc}
               </div>
             </div>
@@ -75,19 +75,19 @@ export const RouteLegend: React.FC = () => {
       </div>
 
       {/* Route Line Styles */}
-      <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center gap-6 text-xs text-slate-400">
-        <span className="font-medium text-slate-300">Route Map Styles:</span>
+      <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center gap-6 text-xs text-slate-600">
+        <span className="font-medium text-slate-700">Route Map Styles:</span>
         <div className="flex items-center gap-2">
           <span className="w-5 h-1 bg-emerald-500 rounded" />
-          <span className="text-slate-300">Recommended Route</span>
+          <span className="text-slate-700">Recommended Route</span>
         </div>
         <div className="flex items-center gap-2">
           <span className="w-5 h-0.5 border-b-2 border-dashed border-slate-400" />
-          <span className="text-slate-300">Baseline Shortest (Dashed)</span>
+          <span className="text-slate-700">Baseline Shortest (Dashed)</span>
         </div>
         <div className="flex items-center gap-2">
           <span className="w-5 h-1 bg-sky-400 rounded ring-1 ring-sky-400/50" />
-          <span className="text-slate-300">Active Inspected Route</span>
+          <span className="text-slate-700">Active Inspected Route</span>
         </div>
       </div>
     </div>

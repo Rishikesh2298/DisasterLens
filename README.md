@@ -17,7 +17,8 @@ DisasterLens is a synthetic-scene research benchmark and route-reasoning platfor
 - **Road Graph, Freshness, Fusion & Routing (`dl/routing`):** NetworkX road network builder, table-driven freshness decay (`freshness.yaml`), multi-observation temporal fusion (`captured_at`-ordered with recovery confidence/visibility gates), condition-aware Dijkstra & k-shortest alternatives, path verifier, and templated explanations.
 - **Frontend Workspace (`frontend`):**
   - **Route Screen & Demo Player (`/`):** Condition-aware routing explorer, T0–T3 scenario timeline playback, and interactive SVG scene canvas.
-  - **Benchmark Dashboard (`/benchmark`, `/compare`, `/failures`):** Model-vs-baseline comparison, difficulty breakdown charts, confusion matrix, failure browser, CSV export, and mock/live API switch.
+  - **Benchmark Dashboard (`/benchmark`, `/compare`, `/failures`, `/scene`, `/scenario`):** Model-vs-baseline comparison, difficulty breakdown charts, confusion matrix, failure browser, scene viewer, scenario player, CSV export, and mock/live API switch.
+  - **Shared visual system:** Responsive navigation across Route and Dashboard views, persistent dark/light themes, reduced-motion-aware red particle backdrop, and scroll-safe sticky navigation.
 
 ---
 

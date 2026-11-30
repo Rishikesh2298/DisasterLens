@@ -46,25 +46,25 @@ export const RouteControls: React.FC<RouteControlsProps> = ({
   const currentStep = scenario?.current_time_step || "T0";
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl space-y-4">
+    <div className="bg-slate-50 border border-slate-800 rounded-xl p-4 shadow-xl space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-slate-800 pb-3">
         <div className="flex items-center gap-2">
           <Navigation className="w-4 h-4 text-sky-400" />
-          <h2 className="text-sm font-bold text-white">
+          <h2 className="text-sm font-bold text-slate-900">
             Route Navigation Engine
           </h2>
         </div>
         <div className="flex items-center gap-2 text-xs">
-          <Clock className="w-3.5 h-3.5 text-slate-400" />
-          <span className="font-mono text-slate-300">
+          <Clock className="w-3.5 h-3.5 text-slate-600" />
+          <span className="font-mono text-slate-700">
             {clockTime ? new Date(clockTime).toLocaleTimeString() : "Live"}
           </span>
           <span
             className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
               clockMode === "simulated"
                 ? "bg-amber-500/10 text-amber-300 border-amber-500/30"
-                : "bg-slate-800 text-slate-400 border-slate-700"
+                : "bg-slate-800 text-slate-600 border-slate-700"
             }`}
           >
             {clockMode}
@@ -76,7 +76,7 @@ export const RouteControls: React.FC<RouteControlsProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-11 gap-2 items-center">
         {/* Origin */}
         <div className="sm:col-span-5 space-y-1">
-          <label className="text-[11px] font-semibold text-slate-400 flex items-center justify-between">
+          <label className="text-[11px] font-semibold text-slate-600 flex items-center justify-between">
             <span>Origin Node</span>
             <span className="text-[10px] font-mono text-slate-500">
               e.g. N1
@@ -85,7 +85,7 @@ export const RouteControls: React.FC<RouteControlsProps> = ({
           <select
             value={origin}
             onChange={(e) => onOriginChange(e.target.value)}
-            className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-sky-300 focus:outline-none focus:ring-1 focus:ring-sky-500"
+            className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-mono text-sky-700 focus:outline-none focus:ring-1 focus:ring-sky-500"
           >
             <option value="">Select origin...</option>
             {intersections.map((node) => (
@@ -102,7 +102,7 @@ export const RouteControls: React.FC<RouteControlsProps> = ({
             type="button"
             onClick={onSwapNodes}
             title="Swap Origin and Destination"
-            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition"
+            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-700 hover:text-white transition"
           >
             <ArrowUpDown className="w-4 h-4" />
           </button>
@@ -110,7 +110,7 @@ export const RouteControls: React.FC<RouteControlsProps> = ({
 
         {/* Destination */}
         <div className="sm:col-span-5 space-y-1">
-          <label className="text-[11px] font-semibold text-slate-400 flex items-center justify-between">
+          <label className="text-[11px] font-semibold text-slate-600 flex items-center justify-between">
             <span>Destination Node</span>
             <span className="text-[10px] font-mono text-slate-500">
               e.g. N36
@@ -119,7 +119,7 @@ export const RouteControls: React.FC<RouteControlsProps> = ({
           <select
             value={destination}
             onChange={(e) => onDestinationChange(e.target.value)}
-            className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-sky-300 focus:outline-none focus:ring-1 focus:ring-sky-500"
+            className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-mono text-sky-700 focus:outline-none focus:ring-1 focus:ring-sky-500"
           >
             <option value="">Select destination...</option>
             {intersections.map((node) => (
@@ -135,7 +135,7 @@ export const RouteControls: React.FC<RouteControlsProps> = ({
       <button
         onClick={onCalculateRoute}
         disabled={isCalculating || !origin || !destination}
-        className="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed font-semibold text-xs text-white shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2 transition"
+        className="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-sky-700 to-sky-600 hover:from-sky-600 hover:to-sky-500 disabled:opacity-50 disabled:cursor-not-allowed font-semibold text-xs text-white shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2 transition"
       >
         <Navigation className="w-3.5 h-3.5" />
         {isCalculating
@@ -154,7 +154,7 @@ export const RouteControls: React.FC<RouteControlsProps> = ({
       {/* Scenario Timeline Controls */}
       <div className="border-t border-slate-800 pt-3 space-y-2">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-semibold text-slate-300">
+          <span className="font-semibold text-slate-700">
             Disaster Scenario Timeline
           </span>
           <span className="font-mono text-sky-400 text-[11px]">
@@ -174,7 +174,7 @@ export const RouteControls: React.FC<RouteControlsProps> = ({
                 className={`py-1.5 px-2 rounded-lg text-xs font-mono font-semibold transition border ${
                   isActive
                     ? "bg-sky-600 text-white border-sky-400 shadow-md"
-                    : "bg-slate-950 text-slate-400 border-slate-800 hover:bg-slate-800 hover:text-slate-200"
+                    : "bg-slate-950 text-slate-600 border-slate-800 hover:bg-slate-800 hover:text-slate-700"
                 }`}
               >
                 {step}
@@ -196,7 +196,7 @@ export const RouteControls: React.FC<RouteControlsProps> = ({
           <button
             onClick={() => onAdvanceScenario("T0")}
             disabled={isAdvancing}
-            className="flex items-center gap-1 text-[11px] text-slate-500 hover:text-slate-400 transition"
+            className="flex items-center gap-1 text-[11px] text-slate-500 hover:text-slate-600 transition"
           >
             <RotateCcw className="w-3 h-3" />
             Reset to T0

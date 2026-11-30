@@ -19,7 +19,7 @@ export const RouteSummary: React.FC<RouteSummaryProps> = ({
 }) => {
   if (!recommendation) {
     return (
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-xl text-center text-slate-500 text-xs">
+      <div className="bg-slate-50 border border-slate-800 rounded-xl p-5 shadow-xl text-center text-slate-500 text-xs">
         Select origin and destination nodes, then click &quot;Calculate Route
         Recommendation&quot; to view route analysis.
       </div>
@@ -50,12 +50,12 @@ export const RouteSummary: React.FC<RouteSummaryProps> = ({
   const hasUnverifiedConditions = isStructuralValid && unverifiedCount > 0;
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-xl space-y-4">
+    <div className="bg-slate-50 border border-slate-800 rounded-xl p-5 shadow-xl space-y-4">
       {/* Title & Verification Status Badge */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
         <div className="flex items-center gap-2">
           <Route className="w-4 h-4 text-emerald-400" />
-          <h3 className="font-bold text-sm text-white">
+          <h3 className="font-bold text-sm text-slate-900">
             Route Analysis Summary
           </h3>
         </div>
@@ -106,33 +106,33 @@ export const RouteSummary: React.FC<RouteSummaryProps> = ({
           {recommended_route ? (
             <div className="space-y-1.5 text-xs">
               <div className="flex justify-between py-0.5 border-b border-emerald-950/40">
-                <span className="text-slate-400">Total Distance:</span>
-                <span className="font-mono font-bold text-white">
+                <span className="text-slate-600">Total Distance:</span>
+                <span className="font-mono font-bold text-slate-900">
                   {recommended_route.total_length_m} m
                 </span>
               </div>
               <div className="flex justify-between py-0.5 border-b border-emerald-950/40">
-                <span className="text-slate-400">Weighted Routing Cost:</span>
+                <span className="text-slate-600">Weighted Routing Cost:</span>
                 <span className="font-mono font-semibold text-emerald-400">
                   {recommended_route.total_cost.toFixed(1)}
                 </span>
               </div>
               <div className="flex justify-between py-0.5 border-b border-emerald-950/40">
-                <span className="text-slate-400">Segments Count:</span>
-                <span className="font-mono text-slate-300">
+                <span className="text-slate-600">Segments Count:</span>
+                <span className="font-mono text-slate-700">
                   {recommended_route.segment_path.length} segments
                 </span>
               </div>
               <div className="flex justify-between py-0.5 border-b border-emerald-950/40">
-                <span className="text-slate-400">Detour vs Baseline:</span>
-                <span className="font-mono text-slate-300">
+                <span className="text-slate-600">Detour vs Baseline:</span>
+                <span className="font-mono text-slate-700">
                   {deltaDist > 0
                     ? `+${deltaDist.toFixed(1)} m detour`
                     : `${deltaDist.toFixed(1)} m`}
                 </span>
               </div>
               <div className="flex justify-between py-0.5">
-                <span className="text-slate-400">Unverified Segments:</span>
+                <span className="text-slate-600">Unverified Segments:</span>
                 <span
                   className={`font-mono font-semibold ${
                     unverifiedCount > 0 ? "text-amber-400" : "text-emerald-400"
@@ -153,10 +153,10 @@ export const RouteSummary: React.FC<RouteSummaryProps> = ({
         {/* Baseline Route Card */}
         <div className="bg-slate-950/50 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-slate-400">
+            <span className="font-semibold text-slate-600">
               Baseline Shortest Route
             </span>
-            <span className="font-mono text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">
+            <span className="font-mono text-[10px] bg-slate-800 text-slate-600 px-1.5 py-0.5 rounded">
               Physical Shortest
             </span>
           </div>
@@ -164,24 +164,24 @@ export const RouteSummary: React.FC<RouteSummaryProps> = ({
           {baseline_route ? (
             <div className="space-y-1.5 text-xs">
               <div className="flex justify-between py-0.5 border-b border-slate-900">
-                <span className="text-slate-400">Total Distance:</span>
-                <span className="font-mono font-semibold text-slate-300">
+                <span className="text-slate-600">Total Distance:</span>
+                <span className="font-mono font-semibold text-slate-700">
                   {baseline_route.total_length_m} m
                 </span>
               </div>
               <div className="flex justify-between py-0.5 border-b border-slate-900">
-                <span className="text-slate-400">Segments Count:</span>
-                <span className="font-mono text-slate-300">
+                <span className="text-slate-600">Segments Count:</span>
+                <span className="font-mono text-slate-700">
                   {baseline_route.segment_path.length} segments
                 </span>
               </div>
               <div className="flex justify-between py-0.5 border-b border-slate-900">
-                <span className="text-slate-400">Hazard Intersection:</span>
+                <span className="text-slate-600">Hazard Intersection:</span>
                 <span
                   className={`font-mono font-semibold ${
                     baseline_route.has_fresh_blocked
                       ? "text-red-400"
-                      : "text-slate-300"
+                      : "text-slate-700"
                   }`}
                 >
                   {baseline_route.has_fresh_blocked
@@ -190,8 +190,8 @@ export const RouteSummary: React.FC<RouteSummaryProps> = ({
                 </span>
               </div>
               <div className="flex justify-between py-0.5">
-                <span className="text-slate-400">Unverified Segments:</span>
-                <span className="font-mono text-slate-300">
+                <span className="text-slate-600">Unverified Segments:</span>
+                <span className="font-mono text-slate-700">
                   {baseline_route.unverified_segments_count}
                 </span>
               </div>
@@ -212,27 +212,27 @@ export const RouteSummary: React.FC<RouteSummaryProps> = ({
             Verification Breakdown & Path Metrics
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-300">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-700">
             {/* Structural Path Validity */}
-            <div className="bg-slate-900/60 p-2.5 rounded border border-slate-800/80 space-y-1">
-              <div className="flex items-center gap-1.5 font-medium text-slate-200">
+            <div className="bg-slate-50/60 p-2.5 rounded border border-slate-800/80 space-y-1">
+              <div className="flex items-center gap-1.5 font-medium text-slate-700">
                 <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
                 <span>Structural Path Validity</span>
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-slate-600">
                 • Graph Connectivity:{" "}
                 <span className="text-emerald-400 font-semibold">
                   Continuous
                 </span>
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-slate-600">
                 • Origin / Destination:{" "}
                 <span className="text-emerald-400 font-semibold">
                   Connected ({recommendation.origin} →{" "}
                   {recommendation.destination})
                 </span>
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-slate-600">
                 • Confirmed Blockages:{" "}
                 <span className="text-emerald-400 font-semibold">
                   0 on corridor (Avoided)
@@ -241,18 +241,18 @@ export const RouteSummary: React.FC<RouteSummaryProps> = ({
             </div>
 
             {/* Observation Verification */}
-            <div className="bg-slate-900/60 p-2.5 rounded border border-slate-800/80 space-y-1">
-              <div className="flex items-center gap-1.5 font-medium text-slate-200">
+            <div className="bg-slate-50/60 p-2.5 rounded border border-slate-800/80 space-y-1">
+              <div className="flex items-center gap-1.5 font-medium text-slate-700">
                 <Eye className="w-3.5 h-3.5 text-amber-400" />
                 <span>Observation Verification</span>
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-slate-600">
                 • Fresh Camera Views:{" "}
-                <span className="text-slate-200 font-semibold">
+                <span className="text-slate-700 font-semibold">
                   {verifiedCount} / {totalSegments} segments
                 </span>
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-slate-600">
                 • Unverified (Priors/Decayed):{" "}
                 <span
                   className={
@@ -264,9 +264,9 @@ export const RouteSummary: React.FC<RouteSummaryProps> = ({
                   {unverifiedCount} segments
                 </span>
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-slate-600">
                 • Cost Penalties:{" "}
-                <span className="text-slate-200 font-semibold">
+                <span className="text-slate-700 font-semibold">
                   Applied for stale/decayed prior roads
                 </span>
               </div>
@@ -277,7 +277,7 @@ export const RouteSummary: React.FC<RouteSummaryProps> = ({
 
       {/* Engine Explanation Banner */}
       {recommendation.explanation && (
-        <div className="bg-slate-950 border border-slate-800/80 rounded-lg p-3 text-xs text-slate-300">
+        <div className="bg-slate-950 border border-slate-800/80 rounded-lg p-3 text-xs text-slate-700">
           <span className="font-semibold text-sky-400">
             Engine Explanation:{" "}
           </span>
