@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { SceneCanvas } from "../scene/SceneCanvas";
 import { RouteControls } from "./RouteControls";
-import { RouteSummary } from "./RouteSummary";
 import { RouteComparison } from "./RouteComparison";
 import { RouteLegend } from "./RouteLegend";
 import { RouteWarnings } from "./RouteWarnings";
@@ -17,7 +16,6 @@ import {
 import { fetchClock } from "./api";
 import { RouteAlternative, RouteRecommendation, RouteAlertItem } from "./types";
 import { RoadSegment, SceneData } from "../../types/scene";
-import { Navigation, RefreshCw } from "lucide-react";
 
 export const RouteScreen: React.FC = () => {
   const cityId = "DEMO-001";
@@ -26,7 +24,7 @@ export const RouteScreen: React.FC = () => {
   const timelineSeqRef = useRef(0);
 
   // API Queries
-  const { data: city, isLoading: isCityLoading } = useCity(cityId);
+  const { data: city } = useCity(cityId);
   const { data: clock } = useClock();
   const { data: segmentStates = {} } = useCitySegments(
     cityId,
@@ -199,47 +197,28 @@ export const RouteScreen: React.FC = () => {
     []) as any;
 
   return (
-    <div className="space-y-6">
-      {/* Top Banner and Quick Recalculate */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-300 bg-slate-50 p-4">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center border border-sky-500/30">
-            <Navigation className="w-4 h-4" />
-          </div>
-          <div>
-            <h2 className="font-bold text-sm text-slate-900">
-              Emergency Dispatch & Corridor Route Evaluation
-            </h2>
-            <p className="text-[11px] text-slate-600">
-              Condition-aware routing engine avoiding confirmed blockages with
-              table-driven cost penalties.
-            </p>
-          </div>
+    <div className="route-workspace">
+      <div className="workspace-intro route-page-intro">
+        <div>
+          <div className="eyebrow">DISPATCH / ROUTE PLANNING</div>
+          <h1>Emergency dispatch</h1>
+          <p>Choose endpoints, review current road conditions, and compare safe route options.</p>
         </div>
-
-        <button
-          onClick={() => handleCalculateRoute()}
-          disabled={recommendMutation.isPending || isCityLoading}
-          className="flex items-center gap-2 rounded-lg border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-200"
-        >
-          <RefreshCw
-            className={`w-3.5 h-3.5 ${recommendMutation.isPending ? "animate-spin" : ""}`}
-          />
-          Recalculate Route
-        </button>
+        <div className="workspace-context">
+          <span className="workspace-context-dot" />
+          <span>ACTIVE SCENARIO</span>
+          <strong>Demo City</strong>
+        </div>
       </div>
-
       {/* Main Grid Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="route-workspace-grid grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Interactive SceneCanvas Map */}
         <div className="lg:col-span-7 flex flex-col gap-4">
           <div className="rounded-xl border border-slate-300 bg-slate-50 p-3 shadow-sm">
             <div className="flex items-center justify-between mb-2 px-1 text-xs text-slate-600">
-              <span>
-                Interactive Road Canvas — Click node to set origin / destination
-              </span>
+              <span>Road map · select an intersection to set endpoints</span>
               <span className="font-mono text-sky-400">
-                Active Route: {activeRouteKey.toUpperCase()}
+                {activeRouteKey === "recommended" ? "Recommended" : activeRouteKey.replace("-", " ")}
               </span>
             </div>
 
@@ -295,10 +274,7 @@ export const RouteScreen: React.FC = () => {
             warnings={recommendation?.warnings}
           />
 
-          {/* Primary Recommended Route Summary */}
-          <RouteSummary recommendation={recommendation} />
-
-          {/* Route Alternatives Selection and Comparison */}
+          {/* Route choices include the primary recommendation and alternatives. */}
           <RouteComparison
             recommendation={recommendation}
             activeRouteKey={activeRouteKey}

@@ -7,46 +7,51 @@
   font-family: Inter, "Segoe UI", system-ui, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --page: #262a28;
-  --surface: #171a18;
-  --surface-raised: #202421;
-  --surface-subtle: #282d29;
-  --border: #3c443e;
-  --text: #f2f1eb;
-  --text-muted: #c5c9c1;
-  --muted: #9da59c;
-  --muted-strong: #788178;
-  --brand: #f0443a;
-  --brand-strong: #ff6057;
-  --brand-soft: #3c211f;
-  --particle-rgb: 255, 96, 87;
-  --particle-opacity: 0.46;
-  --particle-line-opacity: 0.18;
-  --forest: #8daa8e;
-  --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --page: #0d0a0b;
+  --surface: rgb(24 18 20 / 78%);
+  --surface-raised: rgb(31 23 26 / 88%);
+  --surface-subtle: rgb(42 29 33 / 90%);
+  --border: rgb(255 255 255 / 9%);
+  --text: #f8f4f5;
+  --text-muted: #ded4d7;
+  --muted: #b5a6aa;
+  --muted-strong: #938186;
+  --brand: #e11d48;
+  --brand-strong: #fb7185;
+  --brand-soft: rgb(225 29 72 / 14%);
+  --forest: #34d399;
+  --font-display: "Plus Jakarta Sans", "Geist", Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", Consolas, monospace;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #e11d48;
+  --chart-grid: rgb(255 255 255 / 10%);
+  --chart-label: #c5b7bb;
   --shadow: 0 16px 42px rgb(0 0 0 / 24%);
   background: var(--page);
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --page: #faf2f2;
-  --surface: rgb(255 255 255 / 68%);
-  --surface-raised: rgb(253 244 244 / 82%);
-  --surface-subtle: rgb(253 244 244 / 92%);
-  --border: rgb(185 28 28 / 14%);
-  --text: #180c0e;
-  --text-muted: #3f2e32;
+  --page: #fbf5f5;
+  --surface: rgb(255 255 255 / 82%);
+  --surface-raised: rgb(255 255 255 / 92%);
+  --surface-subtle: rgb(253 244 244 / 88%);
+  --border: rgb(190 18 60 / 12%);
+  --text: #140a0c;
+  --text-muted: #4a3539;
   --muted: #6b565b;
   --muted-strong: #806d71;
-  --brand: #dc2626;
-  --brand-strong: #991b1b;
-  --brand-soft: rgb(220 38 38 / 9%);
-  --particle-rgb: 220, 38, 38;
-  --particle-opacity: 0.26;
-  --particle-line-opacity: 0.07;
-  --forest: #047857;
-  --shadow: 0 12px 32px rgb(87 35 42 / 6%);
+  --brand: #e11d48;
+  --brand-strong: #be123c;
+  --brand-soft: rgb(225 29 72 / 9%);
+  --forest: #059669;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #be123c;
+  --chart-grid: rgb(190 18 60 / 12%);
+  --chart-label: #6b565b;
+  --shadow: 0 4px 20px -2px rgb(136 19 55 / 5%);
 }
 
 * {
@@ -77,10 +82,9 @@ html[data-theme="light"] .main-site-shell,
 html[data-theme="light"] .app-shell {
   background-color: var(--page);
   background-image:
-    radial-gradient(ellipse at 8% 8%, rgb(244 63 94 / 8%), transparent 36rem),
-    radial-gradient(ellipse at 70% 46%, rgb(239 68 68 / 6%), transparent 42rem),
-    radial-gradient(circle, rgb(153 27 27 / 5%) 0.7px, transparent 0.9px);
-  background-size: auto, auto, 24px 24px;
+    radial-gradient(ellipse at 8% 8%, rgb(225 29 72 / 6%), transparent 36rem),
+    radial-gradient(ellipse at 70% 46%, rgb(239 68 68 / 5%), transparent 42rem);
+  background-size: 180% 180%, 190% 190%;
   background-attachment: fixed;
 }
 
@@ -90,8 +94,9 @@ html[data-theme="dark"] .main-site-shell,
 html[data-theme="dark"] .app-shell {
   background-color: var(--page);
   background-image:
-    radial-gradient(ellipse at 8% 10%, rgb(194 71 61 / 12%), transparent 38rem),
-    radial-gradient(ellipse at 92% 58%, rgb(194 71 61 / 8%), transparent 34rem);
+    radial-gradient(ellipse at 8% 10%, rgb(225 29 72 / 10%), transparent 38rem),
+    radial-gradient(ellipse at 92% 58%, rgb(190 18 60 / 6%), transparent 34rem);
+  background-size: 180% 180%, 190% 190%;
 }
 
 html[data-theme="light"] #root,

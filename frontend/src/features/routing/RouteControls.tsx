@@ -4,7 +4,6 @@ import {
   Navigation,
   Clock,
   Play,
-  RotateCcw,
   AlertCircle,
 } from "lucide-react";
 import { CityDetails, ScenarioDetails } from "./types";
@@ -192,14 +191,6 @@ export const RouteControls: React.FC<RouteControlsProps> = ({
           >
             <Play className="w-3.5 h-3.5" />
             Advance Next Timeline Step
-          </button>
-          <button
-            onClick={() => onAdvanceScenario("T0")}
-            disabled={isAdvancing}
-            className="flex items-center gap-1 text-[11px] text-slate-500 hover:text-slate-600 transition"
-          >
-            <RotateCcw className="w-3 h-3" />
-            Reset to T0
           </button>
         </div>
       </div>

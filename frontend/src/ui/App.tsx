@@ -18,7 +18,6 @@ import { SceneViewerPage } from "../features/scene/SceneViewerPage";
 import type { Failure } from "../types";
 import { useScrollReveal } from "../useScrollReveal";
 import { SiteHeader } from "../components/SiteHeader";
-import { ParticleBackground } from "../components/ParticleBackground";
 
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : String(error);
@@ -106,6 +105,19 @@ export default function App() {
     enabled: page === "failures" && Boolean(activeRunId && selectedFailure),
   });
   const run = runQuery.data;
+  const currentSection = page === "overview"
+    ? "Overview"
+    : page === "compare"
+      ? "Compare"
+      : page === "scene"
+        ? "Scenes"
+        : page === "scenario"
+          ? "Scenario"
+          : "Failure browser";
+  const setMockMode = (enabled: boolean) => {
+    setMock(enabled);
+    window.location.search = enabled ? "?mock=true" : "?mock=false";
+  };
 
   const exportCsv = () => {
     if (!run) return;
@@ -140,88 +152,45 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <ParticleBackground />
-      <SiteHeader variant="analytics" activePage={page} />
+      <SiteHeader
+        variant="analytics"
+        activePage={page}
+        breadcrumb={currentSection}
+        runOptions={runOptions}
+        activeRunId={activeRunId}
+        onRunChange={(runId) => {
+          setSelectedRunId(runId);
+          setSelectedFailure(null);
+        }}
+        mockData={mock}
+        onMockDataChange={setMockMode}
+      />
 
       <main className="main" ref={contentRef}>
-        <header className="topbar">
-          <div className="breadcrumbs" key={page}>
-            Workspace <span>/</span>{" "}
-            {page === "overview"
-              ? "Benchmark"
-              : page === "compare"
-                ? "Model comparison"
-                : page === "scene"
-                  ? "Scene viewer"
-                  : page === "scenario"
-                    ? "Scenario player"
-                    : "Failure browser"}
-          </div>
-          <div className="header-actions">
-            {runOptions.length > 1 && (
-              <label className="run-picker">
-                Run
-                <select
-                  value={activeRunId}
-                  onChange={(event) => {
-                    setSelectedRunId(event.target.value);
-                    setSelectedFailure(null);
-                  }}
-                >
-                  {runOptions.map((item) => (
-                    <option value={item.id} key={item.id}>
-                      {item.model_id} · {item.split}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-            <label className="switch-label">
-              Mock data
-              <input
-                type="checkbox"
-                checked={mock}
-                onChange={(event) => {
-                  setMock(event.target.checked);
-                  window.location.search = event.target.checked
-                    ? "?mock=true"
-                    : "?mock=false";
-                }}
-              />
-              <span className="switch" />
-            </label>
-            <button className="avatar" aria-label="Rishikesh">
-              R
-            </button>
-          </div>
-        </header>
         <div className="content">
-          <div className="safety">
-            <span>ⓘ</span>
-            <div>
-              <strong>Synthetic scenes only</strong>
-              <span>
-                Research prototype. Results do not describe real disaster
-                performance and are not emergency guidance.
-              </span>
-            </div>
-            <span className="safety-lock">RESEARCH USE</span>
-          </div>
           {page === "scene" ? (
             <>
+              <div className="safety">
+                <span>ⓘ</span>
+                <div>
+                  <strong>Synthetic scenes only</strong>
+                  <span>Research prototype. Results do not describe real disaster performance and are not emergency guidance.</span>
+                </div>
+                <span className="safety-lock">RESEARCH USE</span>
+              </div>
               <SceneViewerPage />
-              <footer>
-                DISASTERLENS <span>·</span> SYNTHETIC DATA RESEARCH{" "}
-                <span>·</span> NO REAL-WORLD SAFETY CLAIMS
-              </footer>
             </>
           ) : page === "scenario" ? (
             <>
+              <div className="safety">
+                <span>ⓘ</span>
+                <div>
+                  <strong>Synthetic scenes only</strong>
+                  <span>Research prototype. Results do not describe real disaster performance and are not emergency guidance.</span>
+                </div>
+                <span className="safety-lock">RESEARCH USE</span>
+              </div>
               <ScenarioPlayerPage />
-              <footer>
-                DISASTERLENS <span>·</span> SYNTHETIC DATA RESEARCH{" "}
-                <span>·</span> NO REAL-WORLD SAFETY CLAIMS
-              </footer>
             </>
           ) : (
             <>
@@ -254,9 +223,18 @@ export default function App() {
                         </h1>
                         <p>
                           {page === "failures"
-                            ? "Inspect model errors against per-scene ground truth."
-                            : "Measure model predictions against exact synthetic-scene ground truth."}
+                            ? "Review model errors against ground truth."
+                            : page === "compare"
+                              ? "Compare model and baseline results."
+                              : "Key model quality and route-impact results."}
                         </p>
+                      <div className="safety safety-inline">
+                          <span>ⓘ</span>
+                          <div>
+                            <strong>Synthetic scenes only</strong>
+                          <span>Research results only · not emergency guidance.</span>
+                          </div>
+                        </div>
                       </div>
                       <div className="heading-actions">
                         {run.is_mock && (
@@ -265,25 +243,15 @@ export default function App() {
                         {!mock && (
                           <span className="badge api-badge">API DATA</span>
                         )}
-                        <button
-                          className="secondary-button"
-                          onClick={exportCsv}
-                        >
+                        <button className="secondary-button" onClick={exportCsv}>
                           ↓ &nbsp; Export CSV
                         </button>
                       </div>
                     </div>
                     <div className="run-strip">
                       <span className="run-dot" />
-                      <div>
-                        <b>{run.model_id}</b>
-                        <span>
-                          Run {run.run_name} · {run.scene_count} scenes ·
-                          Updated{" "}
-                          {new Date(run.created_at).toLocaleDateString()}
-                        </span>
-                      </div>
-                      <span className="split-badge">{run.split} set</span>
+                      <span>{run.scene_count} scenes evaluated</span>
+                      <span>Updated {new Date(run.created_at).toLocaleDateString()}</span>
                     </div>
                     {page === "overview" && (
                       <BenchmarkOverview
@@ -322,10 +290,6 @@ export default function App() {
                         onSelect={setSelectedFailure}
                       />
                     )}
-                    <footer>
-                      DISASTERLENS <span>·</span> SYNTHETIC DATA RESEARCH{" "}
-                      <span>·</span> NO REAL-WORLD SAFETY CLAIMS
-                    </footer>
                   </>
                 )
               )}

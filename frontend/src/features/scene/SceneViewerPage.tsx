@@ -58,10 +58,7 @@ export const SceneViewerPage: React.FC = () => {
         <div>
           <div className="eyebrow">SYNTHETIC SCENE VIEWER / DEV SPLIT</div>
           <h1>Scene viewer</h1>
-          <p>
-            Inspect synthetic disaster-city geometry, 20-cross-section ground
-            truth, and hazard overlays.
-          </p>
+          <p>Inspect road status, hazards, and scene ground truth.</p>
         </div>
         <div className="heading-actions">
           <label className="run-picker">
@@ -113,26 +110,21 @@ export const SceneViewerPage: React.FC = () => {
           <div className="scene-columns">
             <h3>Metric</h3>
             <h3>Value</h3>
-            <h3>Notes</h3>
             <div className="scene-row">
               <b>Intersections</b>
               <span>{scene?.intersections.length ?? 0}</span>
-              <span>Nodes N1..N{scene?.intersections.length ?? 0}</span>
             </div>
             <div className="scene-row">
               <b>Road segments</b>
               <span>{scene?.road_segments.length ?? 0}</span>
-              <span>20 perpendicular slices each</span>
             </div>
             <div className="scene-row">
               <b>Buildings</b>
               <span>{scene?.buildings.length ?? 0}</span>
-              <span>Block interiors</span>
             </div>
             <div className="scene-row">
               <b>Hazards</b>
               <span>{scene?.hazards.length ?? 0}</span>
-              <span>Spec-driven placement</span>
             </div>
           </div>
         </section>

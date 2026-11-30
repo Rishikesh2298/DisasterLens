@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import {
   AlertTriangle,
   BarChart3,
@@ -9,6 +9,7 @@ import {
   Sun,
 } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
+import type { RunIndex } from "../types";
 
 type MainTab = "routing" | "demo" | "benchmark";
 type Theme = "dark" | "light";
@@ -18,6 +19,13 @@ type SiteHeaderProps = {
   activeTab?: MainTab;
   activePage?: string;
   onTabChange?: (tab: MainTab) => void;
+  breadcrumb?: string;
+  runOptions?: RunIndex[];
+  activeRunId?: string;
+  onRunChange?: (runId: string) => void;
+  mockData?: boolean;
+  onMockDataChange?: (enabled: boolean) => void;
+  utilityAction?: ReactNode;
 };
 
 function ThemeToggle() {
@@ -35,7 +43,7 @@ function ThemeToggle() {
     document.documentElement.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#262a28" : "#FAF2F2");
+      ?.setAttribute("content", theme === "dark" ? "#0D0A0B" : "#FBF5F5");
     try {
       localStorage.setItem("disasterlens-theme", theme);
     } catch {
@@ -79,16 +87,45 @@ export function SiteHeader({
   activeTab = "routing",
   activePage = "overview",
   onTabChange,
+  breadcrumb,
+  runOptions,
+  activeRunId,
+  onRunChange,
+  mockData,
+  onMockDataChange,
+  utilityAction,
 }: SiteHeaderProps) {
   const isAnalytics = variant === "analytics";
+  const activeNavIndex = isAnalytics
+    ? activePage === "compare"
+      ? 1
+      : activePage === "scene"
+        ? 2
+        : activePage === "scenario"
+          ? 3
+          : activePage === "overview"
+            ? 0
+            : 4
+    : activeTab === "demo"
+      ? 1
+      : activeTab === "benchmark"
+        ? 2
+        : 0;
 
   return (
     <header className={`site-header ${isAnalytics ? "site-header-analytics" : ""}`}>
       <div className="site-header-inner">
-        <Brand />
+        <div className="site-brand-cluster">
+          <Brand />
+          {isAnalytics && breadcrumb && (
+            <div className="site-breadcrumb" aria-label="Current location">
+              <span>Benchmark</span><i>/</i>{breadcrumb}
+            </div>
+          )}
+        </div>
 
         {isAnalytics ? (
-          <nav className="site-nav site-nav-analytics" aria-label="Main navigation">
+          <nav className="site-nav site-nav-analytics" aria-label="Main navigation" style={{ "--active-index": activeNavIndex } as CSSProperties}>
             <NavLink
               to="/benchmark"
               className={`site-nav-link ${activePage === "overview" ? "active" : ""}`}
@@ -122,7 +159,7 @@ export function SiteHeader({
             </NavLink>
           </nav>
         ) : (
-          <nav className="site-nav site-nav-main" aria-label="Main navigation">
+          <nav className="site-nav site-nav-main" aria-label="Main navigation" style={{ "--active-index": activeNavIndex } as CSSProperties}>
             <button
               type="button"
               className={`site-nav-link ${activeTab === "routing" ? "active" : ""}`}
@@ -154,6 +191,34 @@ export function SiteHeader({
         )}
 
         <div className="site-header-actions">
+          {isAnalytics && runOptions && runOptions.length > 0 && (
+            <label className="header-run-picker">
+              <span>Run</span>
+              <select
+                value={activeRunId}
+                onChange={(event) => onRunChange?.(event.target.value)}
+                aria-label="Select benchmark run"
+              >
+                {runOptions.map((item) => (
+                  <option value={item.id} key={item.id}>
+                    {item.model_id} · {item.split}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {isAnalytics && onMockDataChange && (
+            <label className="header-mock-switch">
+              <span>Mock data</span>
+              <input
+                type="checkbox"
+                checked={Boolean(mockData)}
+                onChange={(event) => onMockDataChange(event.target.checked)}
+                aria-label="Toggle mock data"
+              />
+              <i aria-hidden="true" />
+            </label>
+          )}
           <NavLink
             to="/failures"
             className={({ isActive }) =>
@@ -161,11 +226,12 @@ export function SiteHeader({
             }
             aria-current={activePage === "failures" ? "page" : undefined}
           >
+            <span className="live-alert-label">Failures</span>
             <span className="live-alert-dot" aria-hidden="true" />
             <AlertTriangle size={14} aria-hidden="true" />
-            <span>Live alerts</span>
           </NavLink>
           <ThemeToggle />
+          {utilityAction}
         </div>
       </div>
     </header>

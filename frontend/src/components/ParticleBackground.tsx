@@ -12,9 +12,9 @@ export function ParticleBackground() {
     if (!canvas || !context) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let particleColor = "190, 56, 48";
-    let particleOpacity = 0.24;
-    let lineOpacity = 0.1;
+    let particleColor = "8, 127, 140";
+    let particleOpacity = 0.1;
+    let lineOpacity = 0.04;
     let particles: Particle[] = [];
     let frame = 0;
     let width = 0;
@@ -124,9 +124,9 @@ export function ParticleBackground() {
     };
     const refreshTheme = () => {
       const styles = getComputedStyle(document.documentElement);
-      particleColor = styles.getPropertyValue("--particle-rgb").trim() || "190, 56, 48";
-      particleOpacity = Number(styles.getPropertyValue("--particle-opacity")) || 0.24;
-      lineOpacity = Number(styles.getPropertyValue("--particle-line-opacity")) || 0.1;
+      particleColor = styles.getPropertyValue("--particle-rgb").trim() || "8, 127, 140";
+      particleOpacity = Number(styles.getPropertyValue("--particle-opacity")) || 0.1;
+      lineOpacity = Number(styles.getPropertyValue("--particle-line-opacity")) || 0.04;
     };
     const onVisibilityChange = () => run();
     const onPointerMove = (event: PointerEvent) => {

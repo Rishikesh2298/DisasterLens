@@ -11,7 +11,6 @@ import {
 } from "./types/scene";
 import { useScrollReveal } from "./useScrollReveal";
 import { SiteHeader } from "./components/SiteHeader";
-import { ParticleBackground } from "./components/ParticleBackground";
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<"routing" | "demo" | "benchmark">(
@@ -72,7 +71,6 @@ export const App: React.FC = () => {
 
   return (
     <div className="main-site-shell min-h-screen flex flex-col bg-slate-100 text-slate-900">
-      <ParticleBackground />
       <SiteHeader
         variant="main"
         activeTab={activeTab}

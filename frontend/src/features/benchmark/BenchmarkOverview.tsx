@@ -1,7 +1,9 @@
+import type { CSSProperties } from "react";
 import {
   Bar,
   BarChart,
   CartesianGrid,
+  LabelList,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -57,7 +59,7 @@ export function BenchmarkOverview({ run, runs }: { run: Run; runs: Run[] }) {
     {}) as Record<string, Record<string, number>>;
 
   return (
-    <>
+    <div className="benchmark-bento">
       <section className="metrics-grid">
         <MetricCard
           title="Road-status macro F1"
@@ -86,7 +88,7 @@ export function BenchmarkOverview({ run, runs }: { run: Run; runs: Run[] }) {
           icon="◎"
         />
       </section>
-      <section className="panel chart-panel">
+      <section className="panel chart-panel bento-task-performance">
         <div className="panel-head">
           <div>
             <h2>Task performance</h2>
@@ -106,124 +108,44 @@ export function BenchmarkOverview({ run, runs }: { run: Run; runs: Run[] }) {
               <CartesianGrid
                 strokeDasharray="3 5"
                 vertical={false}
-                stroke="#e9eeeb"
+                stroke="var(--chart-grid)"
               />
               <XAxis
                 dataKey="task"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#718078", fontSize: 11 }}
+                tick={{ fill: "var(--chart-label)", fontSize: 12 }}
               />
               <YAxis
                 domain={[0, 1]}
                 tickFormatter={(v) => `${Math.round(v * 100)}%`}
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#87938d", fontSize: 11 }}
+                tick={{ fill: "var(--chart-label)", fontSize: 12 }}
               />
               <Tooltip formatter={(v: number) => percent(v)} />
               <Bar
                 dataKey="score"
-                fill="#267a59"
-                radius={[5, 5, 0, 0]}
+                fill="var(--success)"
+                radius={[6, 6, 0, 0]}
                 maxBarSize={46}
-              />
+              ><LabelList dataKey="score" position="top" formatter={(value: number) => percent(value)} className="chart-value-label" /></Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
       </section>
-      <div className="lower-grid">
-        <section className="panel comparison">
-          <div className="panel-head">
-            <div>
-              <h2>Evaluation metrics</h2>
-              <p>Selected run summary by task.</p>
-            </div>
-            <span className="text-link">{run.scene_count} SCENES</span>
-          </div>
-          <div className="metric-table">
-            <div className="table-row table-header">
-              <span>Task</span>
-              <span>Primary score</span>
-              <span>Additional signal</span>
-            </div>
-            {Object.entries(run.metrics)
-              .filter(([key]) => taskLabels[key])
-              .map(([key, metric]) => (
-                <div className="table-row" key={key}>
-                  <span className="task-name">
-                    <i className="task-icon">
-                      {key === "segments"
-                        ? "⌖"
-                        : key === "counts"
-                          ? "▦"
-                          : key === "calibration"
-                            ? "◌"
-                            : key === "reliability"
-                              ? "✓"
-                              : "◉"}
-                    </i>
-                    {taskLabels[key]}
-                  </span>
-                  <strong>
-                    {key === "calibration"
-                      ? (metric.metrics.brier_score?.toFixed(3) ?? "—")
-                      : percent(
-                          key === "reliability"
-                            ? metric.metrics.valid_json_rate
-                            : primaryScore(run, key),
-                        )}
-                  </strong>
-                  <span className="muted-cell">
-                    {key === "segments"
-                      ? `${percent(metric.metrics.false_clear_rate)} false clear`
-                      : key === "calibration"
-                        ? "Brier score · lower is better"
-                        : key === "reliability"
-                          ? metric.metrics.mean_latency_ms == null
-                            ? "Latency n/a"
-                            : `${metric.metrics.mean_latency_ms.toFixed(0)} ms average`
-                          : `${metric.metrics.count ?? run.scene_count} answers`}
-                  </span>
-                </div>
-              ))}
-          </div>
-        </section>
-        <section className="panel impact">
-          <div className="panel-head">
-            <div>
-              <h2>Route impact</h2>
-              <p>How predictions change path choices.</p>
-            </div>
-            <span className="impact-icon">⌖</span>
-          </div>
-          <div className="impact-stat">
-            <b>{percent(run.route_impact.unsafe_route_rate)}</b>
-            <span>unsafe route rate</span>
-          </div>
-          <div className="impact-line">
-            <span>Unnecessary detour rate</span>
-            <b>{percent(run.route_impact.unnecessary_detour_rate)}</b>
-          </div>
-          <div className="impact-line">
-            <span>Mean extra distance</span>
-            <b>
-              {(run.route_impact.mean_extra_distance_percent ?? 0).toFixed(1)}%
-            </b>
-          </div>
-          <div className="impact-note">
-            A route is flagged when it uses a road segment marked blocked by
-            ground truth.
-          </div>
-        </section>
-      </div>
-      <div className="lower-grid difficulty-grid">
-        <section className="panel">
+      <div className="lower-grid difficulty-grid bento-difficulty-row">
+        <section className="panel difficulty-panel">
           <div className="panel-head">
             <div>
               <h2>Route impact by difficulty</h2>
               <p>Unsafe-route rate for each scene level.</p>
             </div>
+            <span className="latency-note">
+              {run.metrics.reliability?.metrics.mean_latency_ms == null
+                ? "Latency unavailable"
+                : `${run.metrics.reliability.metrics.mean_latency_ms.toFixed(0)} ms avg response`}
+            </span>
           </div>
           {difficultyData.length ? (
             <div className="chart compact">
@@ -235,29 +157,29 @@ export function BenchmarkOverview({ run, runs }: { run: Run; runs: Run[] }) {
                   <CartesianGrid
                     strokeDasharray="3 5"
                     vertical={false}
-                    stroke="#e9eeeb"
+                    stroke="var(--chart-grid)"
                   />
                   <XAxis
                     dataKey="difficulty"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#718078", fontSize: 10 }}
+                    tick={{ fill: "var(--chart-label)", fontSize: 12 }}
                   />
                   <YAxis
                     domain={[0, 1]}
                     tickFormatter={(v) => `${Math.round(v * 100)}%`}
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#87938d", fontSize: 10 }}
+                    tick={{ fill: "var(--chart-label)", fontSize: 12 }}
                   />
                   <Tooltip formatter={(v: number) => percent(v)} />
                   <Bar
                     dataKey="unsafe"
                     name="Unsafe route rate"
-                    fill="#bd6957"
+                    fill="var(--brand)"
                     radius={[4, 4, 0, 0]}
                     maxBarSize={48}
-                  />
+                  ><LabelList dataKey="unsafe" position="top" formatter={(value: number) => percent(value)} className="chart-value-label" /></Bar>
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -266,8 +188,12 @@ export function BenchmarkOverview({ run, runs }: { run: Run; runs: Run[] }) {
               No route-by-difficulty measurements are available.
             </p>
           )}
+          <div className="route-impact-summary" aria-label="Additional route impact metrics">
+            <span>Unnecessary detours <strong>{percent(run.route_impact.unnecessary_detour_rate)}</strong></span>
+            <span>Extra distance <strong>{(run.route_impact.mean_extra_distance_percent ?? 0).toFixed(1)}%</strong></span>
+          </div>
         </section>
-        <section className="panel baseline-preview">
+        <section className="panel baseline-preview bento-baseline">
           <div className="panel-head">
             <div>
               <h2>Model vs baselines</h2>
@@ -290,10 +216,14 @@ export function BenchmarkOverview({ run, runs }: { run: Run; runs: Run[] }) {
                     {item.model_id}
                     {item.is_mock && <small>MOCK</small>}
                   </span>
-                  <strong>
-                    {percent(item.metrics.segments?.metrics.macro_f1)}
-                  </strong>
-                  <span>{percent(item.route_impact.unsafe_route_rate)}</span>
+                  <span className="baseline-progress-cell">
+                    <strong>{percent(item.metrics.segments?.metrics.macro_f1)}</strong>
+                    <i style={{ "--progress": `${Math.max(0, Math.min(100, (item.metrics.segments?.metrics.macro_f1 ?? 0) * 100))}%` } as CSSProperties} />
+                  </span>
+                  <span className="baseline-progress-cell">
+                    <strong>{percent(item.route_impact.unsafe_route_rate)}</strong>
+                    <i style={{ "--progress": `${Math.max(0, Math.min(100, (item.route_impact.unsafe_route_rate ?? 0) * 100))}%` } as CSSProperties} />
+                  </span>
                 </div>
               ))}
             </div>
@@ -306,7 +236,7 @@ export function BenchmarkOverview({ run, runs }: { run: Run; runs: Run[] }) {
         </section>
       </div>
       <ConfusionMatrix matrix={matrix} />
-    </>
+    </div>
   );
 }
 
@@ -375,15 +305,6 @@ export function ModelComparison({ runs }: { runs: Run[] }) {
                 {runs.map((run) => (
                   <td key={run.id ?? run.run_name}>
                     {percent(run.metrics.reliability?.metrics.valid_json_rate)}
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <th>Brier score ↓</th>
-                {runs.map((run) => (
-                  <td key={run.id ?? run.run_name}>
-                    {run.metrics.calibration?.metrics.brier_score?.toFixed(3) ??
-                      "—"}
                   </td>
                 ))}
               </tr>

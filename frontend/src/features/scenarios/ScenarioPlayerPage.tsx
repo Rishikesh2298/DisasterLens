@@ -33,10 +33,7 @@ export const ScenarioPlayerPage: React.FC = () => {
         <div>
           <div className="eyebrow">DEMO CITY / T0–T3 REPLAY</div>
           <h1>Scenario player</h1>
-          <p>
-            Replay timestamped synthetic camera observations and observe how
-            simulated clock changes affect freshness.
-          </p>
+          <p>Replay T0–T3 observations and inspect road-status changes.</p>
         </div>
       </div>
 
