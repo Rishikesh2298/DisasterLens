@@ -129,7 +129,14 @@ export function BenchmarkOverview({ run, runs }: { run: Run; runs: Run[] }) {
                 fill="var(--success)"
                 radius={[6, 6, 0, 0]}
                 maxBarSize={46}
-              ><LabelList dataKey="score" position="top" formatter={(value: number) => percent(value)} className="chart-value-label" /></Bar>
+              >
+                <LabelList
+                  dataKey="score"
+                  position="top"
+                  formatter={(value: number) => percent(value)}
+                  className="chart-value-label"
+                />
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -179,7 +186,14 @@ export function BenchmarkOverview({ run, runs }: { run: Run; runs: Run[] }) {
                     fill="var(--brand)"
                     radius={[4, 4, 0, 0]}
                     maxBarSize={48}
-                  ><LabelList dataKey="unsafe" position="top" formatter={(value: number) => percent(value)} className="chart-value-label" /></Bar>
+                  >
+                    <LabelList
+                      dataKey="unsafe"
+                      position="top"
+                      formatter={(value: number) => percent(value)}
+                      className="chart-value-label"
+                    />
+                  </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -188,9 +202,23 @@ export function BenchmarkOverview({ run, runs }: { run: Run; runs: Run[] }) {
               No route-by-difficulty measurements are available.
             </p>
           )}
-          <div className="route-impact-summary" aria-label="Additional route impact metrics">
-            <span>Unnecessary detours <strong>{percent(run.route_impact.unnecessary_detour_rate)}</strong></span>
-            <span>Extra distance <strong>{(run.route_impact.mean_extra_distance_percent ?? 0).toFixed(1)}%</strong></span>
+          <div
+            className="route-impact-summary"
+            aria-label="Additional route impact metrics"
+          >
+            <span>
+              Unnecessary detours{" "}
+              <strong>
+                {percent(run.route_impact.unnecessary_detour_rate)}
+              </strong>
+            </span>
+            <span>
+              Extra distance{" "}
+              <strong>
+                {(run.route_impact.mean_extra_distance_percent ?? 0).toFixed(1)}
+                %
+              </strong>
+            </span>
           </div>
         </section>
         <section className="panel baseline-preview bento-baseline">
@@ -217,12 +245,28 @@ export function BenchmarkOverview({ run, runs }: { run: Run; runs: Run[] }) {
                     {item.is_mock && <small>MOCK</small>}
                   </span>
                   <span className="baseline-progress-cell">
-                    <strong>{percent(item.metrics.segments?.metrics.macro_f1)}</strong>
-                    <i style={{ "--progress": `${Math.max(0, Math.min(100, (item.metrics.segments?.metrics.macro_f1 ?? 0) * 100))}%` } as CSSProperties} />
+                    <strong>
+                      {percent(item.metrics.segments?.metrics.macro_f1)}
+                    </strong>
+                    <i
+                      style={
+                        {
+                          "--progress": `${Math.max(0, Math.min(100, (item.metrics.segments?.metrics.macro_f1 ?? 0) * 100))}%`,
+                        } as CSSProperties
+                      }
+                    />
                   </span>
                   <span className="baseline-progress-cell">
-                    <strong>{percent(item.route_impact.unsafe_route_rate)}</strong>
-                    <i style={{ "--progress": `${Math.max(0, Math.min(100, (item.route_impact.unsafe_route_rate ?? 0) * 100))}%` } as CSSProperties} />
+                    <strong>
+                      {percent(item.route_impact.unsafe_route_rate)}
+                    </strong>
+                    <i
+                      style={
+                        {
+                          "--progress": `${Math.max(0, Math.min(100, (item.route_impact.unsafe_route_rate ?? 0) * 100))}%`,
+                        } as CSSProperties
+                      }
+                    />
                   </span>
                 </div>
               ))}

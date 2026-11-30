@@ -202,7 +202,10 @@ export const RouteScreen: React.FC = () => {
         <div>
           <div className="eyebrow">DISPATCH / ROUTE PLANNING</div>
           <h1>Emergency dispatch</h1>
-          <p>Choose endpoints, review current road conditions, and compare safe route options.</p>
+          <p>
+            Choose endpoints, review current road conditions, and compare safe
+            route options.
+          </p>
         </div>
         <div className="workspace-context">
           <span className="workspace-context-dot" />
@@ -218,7 +221,9 @@ export const RouteScreen: React.FC = () => {
             <div className="flex items-center justify-between mb-2 px-1 text-xs text-slate-600">
               <span>Road map · select an intersection to set endpoints</span>
               <span className="font-mono text-sky-400">
-                {activeRouteKey === "recommended" ? "Recommended" : activeRouteKey.replace("-", " ")}
+                {activeRouteKey === "recommended"
+                  ? "Recommended"
+                  : activeRouteKey.replace("-", " ")}
               </span>
             </div>
 

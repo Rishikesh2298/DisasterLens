@@ -84,7 +84,9 @@ html[data-theme="light"] .app-shell {
   background-image:
     radial-gradient(ellipse at 8% 8%, rgb(225 29 72 / 6%), transparent 36rem),
     radial-gradient(ellipse at 70% 46%, rgb(239 68 68 / 5%), transparent 42rem);
-  background-size: 180% 180%, 190% 190%;
+  background-size:
+    180% 180%,
+    190% 190%;
   background-attachment: fixed;
 }
 
@@ -96,7 +98,9 @@ html[data-theme="dark"] .app-shell {
   background-image:
     radial-gradient(ellipse at 8% 10%, rgb(225 29 72 / 10%), transparent 38rem),
     radial-gradient(ellipse at 92% 58%, rgb(190 18 60 / 6%), transparent 34rem);
-  background-size: 180% 180%, 190% 190%;
+  background-size:
+    180% 180%,
+    190% 190%;
 }
 
 html[data-theme="light"] #root,
@@ -381,7 +385,9 @@ input:focus-visible {
 }
 
 @media (max-width: 1180px) {
-  html { scroll-padding-top: 132px; }
+  html {
+    scroll-padding-top: 132px;
+  }
   .site-header-inner {
     grid-template-columns: minmax(190px, 1fr) auto;
     row-gap: 8px;
@@ -399,7 +405,9 @@ input:focus-visible {
 }
 
 @media (max-width: 680px) {
-  html { scroll-padding-top: 142px; }
+  html {
+    scroll-padding-top: 142px;
+  }
   .site-header-inner {
     min-height: 0;
     padding: 9px 12px 10px;

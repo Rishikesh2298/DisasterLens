@@ -105,15 +105,16 @@ export default function App() {
     enabled: page === "failures" && Boolean(activeRunId && selectedFailure),
   });
   const run = runQuery.data;
-  const currentSection = page === "overview"
-    ? "Overview"
-    : page === "compare"
-      ? "Compare"
-      : page === "scene"
-        ? "Scenes"
-        : page === "scenario"
-          ? "Scenario"
-          : "Failure browser";
+  const currentSection =
+    page === "overview"
+      ? "Overview"
+      : page === "compare"
+        ? "Compare"
+        : page === "scene"
+          ? "Scenes"
+          : page === "scenario"
+            ? "Scenario"
+            : "Failure browser";
   const setMockMode = (enabled: boolean) => {
     setMock(enabled);
     window.location.search = enabled ? "?mock=true" : "?mock=false";
@@ -174,7 +175,10 @@ export default function App() {
                 <span>ⓘ</span>
                 <div>
                   <strong>Synthetic scenes only</strong>
-                  <span>Research prototype. Results do not describe real disaster performance and are not emergency guidance.</span>
+                  <span>
+                    Research prototype. Results do not describe real disaster
+                    performance and are not emergency guidance.
+                  </span>
                 </div>
                 <span className="safety-lock">RESEARCH USE</span>
               </div>
@@ -186,7 +190,10 @@ export default function App() {
                 <span>ⓘ</span>
                 <div>
                   <strong>Synthetic scenes only</strong>
-                  <span>Research prototype. Results do not describe real disaster performance and are not emergency guidance.</span>
+                  <span>
+                    Research prototype. Results do not describe real disaster
+                    performance and are not emergency guidance.
+                  </span>
                 </div>
                 <span className="safety-lock">RESEARCH USE</span>
               </div>
@@ -228,11 +235,13 @@ export default function App() {
                               ? "Compare model and baseline results."
                               : "Key model quality and route-impact results."}
                         </p>
-                      <div className="safety safety-inline">
+                        <div className="safety safety-inline">
                           <span>ⓘ</span>
                           <div>
                             <strong>Synthetic scenes only</strong>
-                          <span>Research results only · not emergency guidance.</span>
+                            <span>
+                              Research results only · not emergency guidance.
+                            </span>
                           </div>
                         </div>
                       </div>
@@ -243,7 +252,10 @@ export default function App() {
                         {!mock && (
                           <span className="badge api-badge">API DATA</span>
                         )}
-                        <button className="secondary-button" onClick={exportCsv}>
+                        <button
+                          className="secondary-button"
+                          onClick={exportCsv}
+                        >
                           ↓ &nbsp; Export CSV
                         </button>
                       </div>
@@ -251,7 +263,9 @@ export default function App() {
                     <div className="run-strip">
                       <span className="run-dot" />
                       <span>{run.scene_count} scenes evaluated</span>
-                      <span>Updated {new Date(run.created_at).toLocaleDateString()}</span>
+                      <span>
+                        Updated {new Date(run.created_at).toLocaleDateString()}
+                      </span>
                     </div>
                     {page === "overview" && (
                       <BenchmarkOverview

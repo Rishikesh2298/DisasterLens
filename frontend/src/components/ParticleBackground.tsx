@@ -58,7 +58,10 @@ export function ParticleBackground() {
           pointer.y,
           150,
         );
-        glow.addColorStop(0, `rgba(${particleColor}, ${Math.min(0.18, particleOpacity * 0.45)})`);
+        glow.addColorStop(
+          0,
+          `rgba(${particleColor}, ${Math.min(0.18, particleOpacity * 0.45)})`,
+        );
         glow.addColorStop(1, `rgba(${particleColor}, 0)`);
         context.fillStyle = glow;
         context.fillRect(pointer.x - 150, pointer.y - 150, 300, 300);
@@ -83,7 +86,10 @@ export function ParticleBackground() {
         }
         for (let next = index + 1; next < particles.length; next += 1) {
           const other = particles[next];
-          const distance = Math.hypot(particle.x - other.x, particle.y - other.y);
+          const distance = Math.hypot(
+            particle.x - other.x,
+            particle.y - other.y,
+          );
           if (distance < 112) {
             context.beginPath();
             context.moveTo(particle.x, particle.y);
@@ -94,7 +100,13 @@ export function ParticleBackground() {
           }
         }
         context.beginPath();
-        context.arc(particle.x, particle.y, particle.size * 4.2, 0, Math.PI * 2);
+        context.arc(
+          particle.x,
+          particle.y,
+          particle.size * 4.2,
+          0,
+          Math.PI * 2,
+        );
         const particleGradient = context.createRadialGradient(
           particle.x,
           particle.y,
@@ -103,13 +115,25 @@ export function ParticleBackground() {
           particle.y,
           particle.size * 4.2,
         );
-        particleGradient.addColorStop(0, `rgba(${particleColor}, ${particleOpacity})`);
-        particleGradient.addColorStop(0.38, `rgba(${particleColor}, ${particleOpacity * 0.62})`);
+        particleGradient.addColorStop(
+          0,
+          `rgba(${particleColor}, ${particleOpacity})`,
+        );
+        particleGradient.addColorStop(
+          0.38,
+          `rgba(${particleColor}, ${particleOpacity * 0.62})`,
+        );
         particleGradient.addColorStop(1, `rgba(${particleColor}, 0)`);
         context.fillStyle = particleGradient;
         context.fill();
         context.beginPath();
-        context.arc(particle.x, particle.y, Math.max(0.65, particle.size * 0.42), 0, Math.PI * 2);
+        context.arc(
+          particle.x,
+          particle.y,
+          Math.max(0.65, particle.size * 0.42),
+          0,
+          Math.PI * 2,
+        );
         context.fillStyle = `rgba(${particleColor}, ${Math.min(0.85, particleOpacity * 1.7)})`;
         context.fill();
       }
@@ -124,9 +148,12 @@ export function ParticleBackground() {
     };
     const refreshTheme = () => {
       const styles = getComputedStyle(document.documentElement);
-      particleColor = styles.getPropertyValue("--particle-rgb").trim() || "8, 127, 140";
-      particleOpacity = Number(styles.getPropertyValue("--particle-opacity")) || 0.1;
-      lineOpacity = Number(styles.getPropertyValue("--particle-line-opacity")) || 0.04;
+      particleColor =
+        styles.getPropertyValue("--particle-rgb").trim() || "8, 127, 140";
+      particleOpacity =
+        Number(styles.getPropertyValue("--particle-opacity")) || 0.1;
+      lineOpacity =
+        Number(styles.getPropertyValue("--particle-line-opacity")) || 0.04;
     };
     const onVisibilityChange = () => run();
     const onPointerMove = (event: PointerEvent) => {

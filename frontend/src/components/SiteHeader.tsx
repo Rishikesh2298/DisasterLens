@@ -113,19 +113,27 @@ export function SiteHeader({
         : 0;
 
   return (
-    <header className={`site-header ${isAnalytics ? "site-header-analytics" : ""}`}>
+    <header
+      className={`site-header ${isAnalytics ? "site-header-analytics" : ""}`}
+    >
       <div className="site-header-inner">
         <div className="site-brand-cluster">
           <Brand />
           {isAnalytics && breadcrumb && (
             <div className="site-breadcrumb" aria-label="Current location">
-              <span>Benchmark</span><i>/</i>{breadcrumb}
+              <span>Benchmark</span>
+              <i>/</i>
+              {breadcrumb}
             </div>
           )}
         </div>
 
         {isAnalytics ? (
-          <nav className="site-nav site-nav-analytics" aria-label="Main navigation" style={{ "--active-index": activeNavIndex } as CSSProperties}>
+          <nav
+            className="site-nav site-nav-analytics"
+            aria-label="Main navigation"
+            style={{ "--active-index": activeNavIndex } as CSSProperties}
+          >
             <NavLink
               to="/benchmark"
               className={`site-nav-link ${activePage === "overview" ? "active" : ""}`}
@@ -159,7 +167,11 @@ export function SiteHeader({
             </NavLink>
           </nav>
         ) : (
-          <nav className="site-nav site-nav-main" aria-label="Main navigation" style={{ "--active-index": activeNavIndex } as CSSProperties}>
+          <nav
+            className="site-nav site-nav-main"
+            aria-label="Main navigation"
+            style={{ "--active-index": activeNavIndex } as CSSProperties}
+          >
             <button
               type="button"
               className={`site-nav-link ${activeTab === "routing" ? "active" : ""}`}
